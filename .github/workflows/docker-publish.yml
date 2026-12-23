@@ -44,6 +44,7 @@ jobs:
           files: ./docker-bake.hcl
           targets: serve-api
           pull: true
+          push: true
           set: |
             serve-api.cache-from=type=gha
             serve-api.cache-to=type=gha,mode=max
