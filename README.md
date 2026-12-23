@@ -83,6 +83,14 @@ Build the CPU image (based on `rayproject/ray:2.44.1-py311-cpu` with dependencie
 docker build -t serve-api:latest .
 ```
 
+Or build using Docker Bake (defaults to `ghcr.io/mohammad-hosein-shahpouri/ac-serve-api:latest` for `linux/amd64`):
+
+```bash
+docker buildx bake
+```
+
+Images are also built and pushed to GitHub Container Registry (`ghcr.io`) automatically via [`.github/workflows/docker-publish.yml`](.github/workflows/docker-publish.yml) on every commit push (and pull requests as build-only checks), tagged using `uv version --short`.
+
 Run the container locally:
 
 ```bash

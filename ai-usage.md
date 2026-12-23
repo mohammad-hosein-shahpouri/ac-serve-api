@@ -14,3 +14,6 @@ This document summarizes the files created and modified with AI assistance in th
 - Added containerization setup (`Dockerfile`, `.dockerignore`) based on `rayproject/ray:2.44.1-py311-cpu` with `libnuma1`, the CPU vLLM wheel, Python dependencies, vLLM CPU environment variables, and non-root `ray` execution, replacing the `initContainers` dependency setup in `01-rayService.yaml`.
   - Created: `Dockerfile`, `.dockerignore`
   - Modified: `README.md`, `ai-usage.md`
+- Added Docker Bake configuration (`docker-bake.hcl`) and GitHub Actions workflow (`.github/workflows/docker-publish.yml`) to build and push the `linux/amd64` container image to GitHub Container Registry (`ghcr.io`), updated `.dockerignore` to exclude `.github/` and `docker-bake.hcl`, and documented Bake usage in `README.md`.
+  - Created: `docker-bake.hcl`, `.github/workflows/docker-publish.yml`
+  - Modified: `.dockerignore`, `README.md`, `ai-usage.md`
