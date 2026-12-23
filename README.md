@@ -32,7 +32,7 @@ OpenAI-compatible LLM inference API built with **FastAPI**, **Ray Serve**, and *
 ## Requirements
 
 - Linux environment (required by `vllm` / `ray[serve]`)
-- Python `>=3.10,<3.13`
+- Python `>=3.11,<3.12` (`linux/x86_64` target for CPU vLLM wheel)
 - [`uv`](https://docs.astral.sh/uv/) or `pip`
 
 ## Installation
@@ -74,6 +74,22 @@ Or run directly via Python:
 ```bash
 uv run python main.py
 ```
+
+## Docker
+
+Build the CPU image (based on `rayproject/ray:2.44.1-py311-cpu` with dependencies installed via `uv sync --locked` and `libnuma1` preinstalled):
+
+```bash
+docker build -t serve-api:latest .
+```
+
+Run the container locally:
+
+```bash
+docker run --rm -p 8000:8000 -p 8265:8265 serve-api:latest
+```
+
+When using this image in Kubernetes `RayService` (instead of an `install-deps` initContainer and mounted ConfigMap), point `ray-head` to `serve-api:latest` and set `import_path: main:entrypoint` in `serveConfigV2`.
 
 Once running:
 

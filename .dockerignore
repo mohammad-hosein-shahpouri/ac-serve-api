@@ -1,0 +1,53 @@
+# Version control & AI metadata
+.git/
+.gitignore
+.agents/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Documentation
+*.md
+LICENSE
+docs/
+
+# Docker files
+Dockerfile*
+compose.yaml
+docker-compose*.yml
+docker-compose*.yaml
+.dockerignore
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Python & virtual environments
+__pycache__/
+*.py[codz]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.python-version
+
+# Test and coverage
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS files
+.DS_Store
+Thumbs.db

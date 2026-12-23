@@ -3,12 +3,34 @@ name = "serve-api"
 version = "0.1.0"
 description = "Ray Serve and vLLM OpenAI-compatible inference API for Qwen"
 readme = "README.md"
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.11,<3.12"
 dependencies = [
     "fastapi>=0.115.0",
+    "pandas",
+    "protobuf>=5.29.6,<7",
+    "pyarrow",
     "pydantic>=2.10.0",
-    "ray[serve]>=2.40.0",
+    "ray[serve]==2.44.1",
+    "scipy",
     "transformers>=4.46.0",
-    "uvicorn[standard]>=0.32.0",
-    "vllm>=0.6.4",
+    "vllm; sys_platform == 'linux' and platform_machine == 'x86_64'",
 ]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+override-dependencies = [
+    "torch==2.10.0+cpu; sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+vllm = { url = "https://github.com/vllm-project/vllm/releases/download/v0.17.1/vllm-0.17.1+cpu-cp38-abi3-manylinux_2_35_x86_64.whl" }
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
