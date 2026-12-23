@@ -31,12 +31,11 @@ WORKDIR /app
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
     apt-get update -qq && \
-    apt-get install -y --no-install-recommends libnuma1
+    apt-get install -y --no-install-recommends libnuma1 vim tini
 
 # Copy virtual environment and application source (UID 1000 = ray, GID 100 = users in rayproject/ray)
 COPY --from=deps --link --chown=1000:100 /opt/venv /opt/venv
 COPY --link --chown=1000:100 . /app
-
 ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONPATH="/app" \
     PYTHONUNBUFFERED="1" \
@@ -45,9 +44,5 @@ ENV PATH="/opt/venv/bin:$PATH" \
     VLLM_TARGET_DEVICE="cpu" \
     VLLM_CPU_KVCACHE_SPACE="2" \
     VLLM_CPU_OMP_THREADS_BIND="nobind"
-
 USER ray
-
-EXPOSE 8000 6379 8265 10001
-
-ENTRYPOINT ["python", "main.py"]
+ENTRYPOINT ["tini","--","python", "main.py"]

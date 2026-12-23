@@ -22,8 +22,10 @@ class QwenVLLMDeployment:
 
     def __init__(self) -> None:
         settings = get_settings()
+        self.settings = settings
+        self.vllm_service = VLLMService(settings)
         fastapi_app.state.settings = settings
-        fastapi_app.state.vllm_service = VLLMService(settings)
+        fastapi_app.state.vllm_service = self.vllm_service
 
 
 entrypoint = QwenVLLMDeployment.bind()
