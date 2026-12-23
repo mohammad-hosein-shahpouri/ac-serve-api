@@ -1,11 +1,11 @@
 from ray import serve
+from ray.serve._private.http_util import ASGIAppReplicaWrapper
 
 from app import create_app
 from config import get_settings
 from services.vllm_service import VLLMService
 
 _settings = get_settings()
-fastapi_app = create_app(settings=_settings)
 
 
 @serve.deployment(
@@ -16,16 +16,17 @@ fastapi_app = create_app(settings=_settings)
         "num_gpus": _settings.num_gpus,
     },
 )
-@serve.ingress(fastapi_app)
-class QwenVLLMDeployment:
-    """Ray Serve ingress deployment hosting the Qwen FastAPI and vLLM service."""
+class QwenVLLMDeployment(ASGIAppReplicaWrapper):
+    """Ray Serve ASGI deployment hosting the Qwen FastAPI and vLLM service."""
+
+    __fastapi_docs_path__ = "/docs"
 
     def __init__(self) -> None:
         settings = get_settings()
         self.settings = settings
         self.vllm_service = VLLMService(settings)
-        fastapi_app.state.settings = settings
-        fastapi_app.state.vllm_service = self.vllm_service
+        app = create_app(settings=settings, vllm_service=self.vllm_service)
+        super().__init__(app)
 
 
 entrypoint = QwenVLLMDeployment.bind()

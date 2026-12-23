@@ -1,3 +1,3 @@
-from deployments.qwen_deployment import QwenVLLMDeployment, entrypoint, fastapi_app
+from deployments.qwen_deployment import QwenVLLMDeployment, entrypoint
 
-__all__ = ["QwenVLLMDeployment", "entrypoint", "fastapi_app"]
+__all__ = ["QwenVLLMDeployment", "entrypoint"]

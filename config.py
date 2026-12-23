@@ -15,7 +15,7 @@ class Settings(BaseModel):
     """Application, vLLM engine, and Ray Serve deployment settings."""
 
     app_title: str = "Qwen Serve API"
-    app_version: str = "0.1.0"
+    app_version: str = "0.1.2"
     app_description: str = (
         "OpenAI-compatible text and chat completion API powered by Ray Serve and vLLM."
     )
@@ -38,7 +38,7 @@ class Settings(BaseModel):
     def from_env(cls) -> "Settings":
         return cls(
             app_title=os.getenv("APP_TITLE", "Qwen Serve API"),
-            app_version=os.getenv("APP_VERSION", "0.1.0"),
+            app_version=os.getenv("APP_VERSION", "0.1.2"),
             model_id=os.getenv("MODEL_ID", "Qwen/Qwen2.5-0.5B-Instruct"),
             model_owned_by=os.getenv("MODEL_OWNED_BY", "qwen"),
             dtype=os.getenv("VLLM_DTYPE", "bfloat16"),
