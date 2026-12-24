@@ -24,3 +24,6 @@ This document summarizes the files created and modified with AI assistance in th
   - Updated `Dockerfile` to copy the `uv` binary from `ghcr.io/astral-sh/uv:0.7.9`, use bind mounts for `pyproject.toml` and `uv.lock` with `uv sync --frozen --no-dev --no-install-project`, and restore `EXPOSE 8000 6379 8265 10001`.
   - Bumped application version to `0.1.2` in `pyproject.toml`, `config.py`, and `uv.lock`.
   - Modified: `pyproject.toml`, `uv.lock`, `config.py`, `Dockerfile`, `deployments/__init__.py`, `deployments/qwen_deployment.py`, `routes/dependencies.py`, `ai-usage.md`
+- Created comprehensive Persian project documentation in `docs/` (`docs/README.md`, `docs/architecture.md`, `docs/implementation-process.md`, `docs/technical-decisions.md`, `docs/api-and-operations.md`) and consolidated full documentation (system architecture, implementation process, technical decisions/ADRs, configuration, API reference, and deployment guide) in `README.md`.
+  - Created: `docs/README.md`, `docs/architecture.md`, `docs/implementation-process.md`, `docs/technical-decisions.md`, `docs/api-and-operations.md`
+  - Modified: `README.md`, `ai-usage.md`
